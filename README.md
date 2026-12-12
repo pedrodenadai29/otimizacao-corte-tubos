@@ -1,129 +1,71 @@
-# 🧠 Otimizador de Corte de Tubos
+# Alocador de Cortes de Tubos
 
-Este projeto em Python realiza a alocação ideal de cortes de tubos de comprimentos variados, buscando minimizar o desperdício de matéria-prima. O sistema gera um relatório completo em PDF contendo os cortes realizados, sobras de material e peso desperdiçado por tipo de tubo.
+Aplicação de linha de comando em Python para organizar cortes de tubos de diferentes comprimentos e matérias-primas, distribuir os cortes em tubos disponíveis e gerar um relatório PDF de aproveitamento e desperdício.
 
----
+## Funcionalidades
 
-## ⚙️ Como Funciona?
+- Cadastro manual dos comprimentos de tubos disponíveis, em milímetros.
+- Entrada manual dos comprimentos de corte e respectivas quantidades.
+- Seleção da matéria-prima para cada corte a partir de um cadastro de códigos e pesos específicos por milímetro.
+- Alocação de cortes em tubos, mantendo uma única matéria-prima por tubo.
+- Cálculo das sobras em milímetros e estimativa do peso desperdiçado por matéria-prima.
+- Geração de relatório PDF com os tubos utilizados, cortes alocados e desperdícios.
 
-1. 📥 **Entrada de Dados**
-   
-   - O usuário informa os **comprimentos disponíveis dos tubos**, os **cortes desejados** e a **quantidade**.
-     
-   - Para cada corte, é possível associar um tipo de **matéria-prima**, identificada por um código e seu respectivo **peso por milímetro**.
-     
-   - Exemplo de código de matéria-prima: `0306011217` com peso de `0.006210 kg/mm`.
+## Como funciona
 
-3. 🧠 **Algoritmo de Alocação**
-   
-   - Os cortes são agrupados por comprimento e tipo de matéria-prima.
-     
-   - O algoritmo aloca os cortes nos tubos disponíveis, sempre utilizando tubos da mesma matéria-prima.
-     
-   - A alocação considera o melhor aproveitamento possível para minimizar o material desperdiçado.
+1. Informe os comprimentos dos tubos que podem ser utilizados.
+2. Informe cada comprimento de corte e sua quantidade.
+3. Selecione o código da matéria-prima correspondente. O cadastro de códigos e pesos está definido no dicionário `materia_prima_pesos` dentro do script.
+4. O programa agrupa os cortes por comprimento e peso associado e realiza a alocação sequencial nos tubos disponíveis.
+5. Ao final, gera o relatório PDF no diretório de execução.
 
-5. 📊 **Relatório em PDF**
-   
-   - Detalhamento completo da alocação:
-     
-     - Comprimento do tubo
-       
-     - Cortes realizados
-       
-     - Matéria-prima utilizada
-       
-     - Sobra de material
-       
-   - Estatísticas incluídas:
-     
-     - Total de cortes realizados
-       
-     - Quantidade de tubos utilizados por comprimento
-       
-     - Desperdício total em milímetros e em quilos por matéria-prima
+**Importante:** a implementação atual utiliza uma heurística sequencial de alocação. Ela não comprova uma solução matematicamente ótima nem garante o menor desperdício global para qualquer conjunto de entradas. O resultado deve ser revisado antes de ser usado como plano definitivo de produção.
 
----
+## Arquivos
 
-## 🚀 Passo a Passo para Execução
+| Arquivo | Descrição |
+| --- | --- |
+| `Corte-de-Tubos.py` | Script principal de entrada, alocação e geração do PDF. |
+| `Tubos-para-Cortar.xlsx` | Planilha de referência para organizar os dados antes de digitá-los no programa. Não é importada automaticamente pelo script. |
+| `previa-py.png` | Prévia do programa em execução. |
+| `previa-xlsx.png` | Prévia da planilha de apoio. |
+| `previa-pdf.png` | Prévia do relatório gerado. |
+| `Relatorio-Corte-Tubos-15-04-2025.pdf` | Exemplo de relatório. |
 
-1. **Tenha o Python instalado**
-   
-   Recomendado: Python 3.8+
+## Requisitos
 
-3. **Instale a dependência necessária:**
+- Python 3.8 ou superior.
+- Biblioteca `fpdf`.
 
-   ```bash
-   pip install fpdf
-   ```
+Instale a dependência:
 
-4. **Execute o programa**:
+~~~bash
+pip install fpdf
+~~~
 
-   No terminal (ou prompt de comando), navegue até a área de trabalho onde o arquivo `.py` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/otimizacao-corte-tubos/blob/main/Corte-de-Tubos.py)) deve estar localizado e execute o comando abaixo:
-   
-   Após a execução do script, os arquivos de saída serão gerados na mesma pasta onde o programa foi executado.
+## Executar
 
-   ```bash
-   python Corte-de-Tubos.py
-   ```
-   
-9. **Siga as instruções no terminal**:
-    
-   - Informe os comprimentos dos tubos disponíveis.
-     
-   - Adicione os cortes desejados, a quantidade e selecione a matéria-prima correspondente.
-  
-   ![Prévia do Programa em Execução](https://github.com/azedokilmi/otimizacao-corte-tubos/blob/main/preview-py.png)
-  
-11. 📋 **Organização dos Dados de Entrada**:
+Abra o terminal na pasta do projeto e execute:
 
-    Atualmente, os dados de entrada (comprimentos dos tubos, cortes desejados, quantidade e matéria-prima) devem ser informados manualmente pelo usuário diretamente no terminal, com base em uma planilha organizada no Excel. É recomendável que você organize previamente os dados em uma planilha, listando os cortes e as respectivas matérias-primas, para facilitar a digitação durante a execução do programa (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/otimizacao-corte-tubos/blob/main/Tubos-para-Cortar.xlsx)).
-    
-    ![Prévia dos Dados de Entrada](https://github.com/azedokilmi/otimizacao-corte-tubos/blob/main/preview-xlsx.png)
-   
-5. **🖱️ Executável OneFile (.exe)**
+~~~bash
+python Corte-de-Tubos.py
+~~~
 
-   Para facilitar o uso diário e tornar o processo mais prático, foi gerado um executável "onefile" (.exe) que pode ser rodado diretamente com dois cliques, sem a necessidade de abrir o prompt de comando ou programas de codagem como JupyterLab ou VS Code.
+O programa solicitará os comprimentos dos tubos, os cortes, as quantidades e as matérias-primas. Pressione Enter em um campo de comprimento para encerrar a respectiva entrada.
 
-   📂 O arquivo `.exe` está localizado na área de trabalho do Windows, e ao executá-lo, o processo funciona normalmente como se estivesse rodando o script `.py`.
-  
-## 📂 O que será Gerado
+## Saída
 
-Após rodar o programa, os seguintes arquivos serão gerados:
+O PDF é salvo no diretório de trabalho com o padrão `Relatório_Corte_Tubos_DD-MM-YYYY.pdf`. O relatório apresenta a distribuição dos cortes, as sobras por matéria-prima em milímetros e o peso estimado do material desperdiçado em quilogramas.
 
-  - 📄 **Relatório em PDF**  
+![Prévia do programa](previa-py.png)
 
-    - Documento completo com:
-    
-    - Lista de tubos utilizados
-    
-    - Cortes em cada tubo
-    
-    - Desperdícios
-    
-    - Análise por tipo de matéria-prima
-    
-    O nome do arquivo será gerado com a data atual, por exemplo:
-    
-    **Relatório_Corte_Tubos_15-04-2025.pdf**
-    (👉 [Clique aqui para visualizar o relatório em PDF](https://github.com/azedokilmi/otimizacao-corte-tubos/raw/main/Relatorio-Corte-Tubos-15-04-2025.pdf))
-  
-    ![Prévia do Relatório em PDF](https://github.com/azedokilmi/otimizacao-corte-tubos/blob/main/preview-pdf.png)
+![Planilha de apoio](previa-xlsx.png)
 
-## 💡 Ideias Futuras
+![Relatório PDF](previa-pdf.png)
 
-Exportação dos dados em Excel ou CSV.
+## Parâmetros e limitações
 
-Interface gráfica para facilitar o apontamento dos cortes.
-
-Visualização gráfica do aproveitamento dos tubos.
-
-Integração com ERP para automatizar entrada de dados.
-
-Algoritmo otimizado de cutting stock problem com heurísticas mais eficientes.
-
-Adaptar o código para implementação em dispositivos Android (tablet e celular) por meio do Kivy.
-
-## ✍️ Autor
-
-Feito com dedicação por Pedro Cicilini de Nadai 💪\
-GitHub: [@azedokilmi](https://github.com/azedokilmi)
+- Os códigos de matéria-prima e seus pesos por milímetro estão cadastrados diretamente em `materia_prima_pesos`; novos materiais exigem atualização desse dicionário.
+- Os comprimentos são tratados como valores inteiros em milímetros.
+- A planilha XLSX é apenas material de apoio: a versão atual não importa os dados diretamente do Excel.
+- O algoritmo não apresenta um parâmetro configurável para largura de serra (kerf), preparação ou outras perdas de processo. Esses fatores devem ser considerados separadamente antes de liberar um plano de corte para produção.
