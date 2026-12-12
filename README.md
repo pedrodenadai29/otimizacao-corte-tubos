@@ -1,5 +1,7 @@
 # Alocador de Cortes de Tubos
 
+**Visibilidade:** pública · **Branch principal:** `main` · **Categoria:** ferramenta Python de otimização de corte
+
 Aplicação de linha de comando em Python para organizar cortes de tubos de diferentes comprimentos e matérias-primas, distribuir os cortes em tubos disponíveis e gerar um relatório PDF de aproveitamento e desperdício.
 
 ## Funcionalidades
