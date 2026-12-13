@@ -29,10 +29,6 @@ Aplicação de linha de comando em Python para organizar cortes de tubos de dife
 | --- | --- |
 | `Corte-de-Tubos.py` | Script principal de entrada, alocação e geração do PDF. |
 | `Tubos-para-Cortar.xlsx` | Planilha de referência para organizar os dados antes de digitá-los no programa. Não é importada automaticamente pelo script. |
-| `previa-py.png` | Prévia do programa em execução. |
-| `previa-xlsx.png` | Prévia da planilha de apoio. |
-| `previa-pdf.png` | Prévia do relatório gerado. |
-| `Relatorio-Corte-Tubos-15-04-2025.pdf` | Exemplo de relatório. |
 
 ## Requisitos
 
@@ -59,11 +55,8 @@ O programa solicitará os comprimentos dos tubos, os cortes, as quantidades e as
 
 O PDF é salvo no diretório de trabalho com o padrão `Relatório_Corte_Tubos_DD-MM-YYYY.pdf`. O relatório apresenta a distribuição dos cortes, as sobras por matéria-prima em milímetros e o peso estimado do material desperdiçado em quilogramas.
 
-![Prévia do programa](previa-py.png)
 
-![Planilha de apoio](previa-xlsx.png)
 
-![Relatório PDF](previa-pdf.png)
 
 ## Parâmetros e limitações
 
@@ -71,3 +64,7 @@ O PDF é salvo no diretório de trabalho com o padrão `Relatório_Corte_Tubos_D
 - Os comprimentos são tratados como valores inteiros em milímetros.
 - A planilha XLSX é apenas material de apoio: a versão atual não importa os dados diretamente do Excel.
 - O algoritmo não apresenta um parâmetro configurável para largura de serra (kerf), preparação ou outras perdas de processo. Esses fatores devem ser considerados separadamente antes de liberar um plano de corte para produção.
+
+## Publicação segura — 13/12/2026
+
+Os arquivos de entrada incluídos nesta versão contêm somente exemplos sintéticos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Gráficos e relatórios podem ser gerados localmente com os exemplos. Dados reais devem ficar em pasta local ignorada pelo Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
