@@ -18,7 +18,7 @@ Aplicação de linha de comando em Python para organizar cortes de tubos de dife
 1. Informe os comprimentos dos tubos que podem ser utilizados.
 2. Informe cada comprimento de corte e sua quantidade.
 3. Selecione o código da matéria-prima correspondente. O cadastro de códigos e pesos está definido no dicionário `materia_prima_pesos` dentro do script.
-4. O programa agrupa os cortes por comprimento e peso associado e realiza a alocação sequencial nos tubos disponíveis.
+4. O programa agrupa os cortes por comprimento e código de matéria-prima, mesmo quando códigos distintos têm pesos específicos iguais, e realiza a alocação sequencial.
 5. Ao final, gera o relatório PDF no diretório de execução.
 
 **Importante:** a implementação atual utiliza uma heurística sequencial de alocação. Ela não comprova uma solução matematicamente ótima nem garante o menor desperdício global para qualquer conjunto de entradas. O resultado deve ser revisado antes de ser usado como plano definitivo de produção.
@@ -38,7 +38,7 @@ Aplicação de linha de comando em Python para organizar cortes de tubos de dife
 Instale a dependência:
 
 ~~~bash
-pip install fpdf
+python -m pip install -r requirements.txt
 ~~~
 
 ## Executar
@@ -61,7 +61,8 @@ O PDF é salvo no diretório de trabalho com o padrão `Relatório_Corte_Tubos_D
 ## Parâmetros e limitações
 
 - Os códigos de matéria-prima e seus pesos por milímetro estão cadastrados diretamente em `materia_prima_pesos`; novos materiais exigem atualização desse dicionário.
-- Os comprimentos são tratados como valores inteiros em milímetros.
+- Os comprimentos são tratados como valores inteiros em milímetros. Os comprimentos informados representam opções de tubo reutilizadas pelo algoritmo; não existe controle de estoque por quantidade de barras.
+- Se a matéria-prima não for informada, o relatório registra `Não especificado`; a sobra em comprimento é contabilizada, mas não há estimativa de peso para esse grupo (contribuição de zero para o total estimado).
 - A planilha XLSX é apenas material de apoio: a versão atual não importa os dados diretamente do Excel.
 - O algoritmo não apresenta um parâmetro configurável para largura de serra (kerf), preparação ou outras perdas de processo. Esses fatores devem ser considerados separadamente antes de liberar um plano de corte para produção.
 
