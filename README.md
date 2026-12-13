@@ -1,6 +1,6 @@
 # Tube Cutting Optimization
 
-[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/otimizacao-corte-tubos/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/tube-cutting-optimization/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
 ## Overview
 
