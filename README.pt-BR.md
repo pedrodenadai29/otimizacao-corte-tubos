@@ -2,7 +2,7 @@
 
 **Demonstração:** Ferramenta Python de linha de comando para alocação de cortes e geração local de PDF.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/otimizacao-corte-tubos/actions)
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/tube-cutting-optimization/actions)
 
 Aplicação de linha de comando em Python para organizar cortes de tubos de diferentes comprimentos e matérias-primas, distribuir os cortes em tubos disponíveis e gerar um relatório PDF de aproveitamento e desperdício.
 
