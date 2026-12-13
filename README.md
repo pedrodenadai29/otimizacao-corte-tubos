@@ -1,73 +1,42 @@
-# Alocador de Cortes de Tubos
+# Tube Cutting Optimization
 
-**Demonstração:** Ferramenta Python de linha de comando para alocação de cortes e geração local de PDF.
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/otimizacao-corte-tubos/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/otimizacao-corte-tubos/actions)
+## Overview
 
-Aplicação de linha de comando em Python para organizar cortes de tubos de diferentes comprimentos e matérias-primas, distribuir os cortes em tubos disponíveis e gerar um relatório PDF de aproveitamento e desperdício.
+Local Python command-line tool for allocating tube cuts by length and raw material, estimating leftover length and material waste, and producing a PDF cutting report.
 
-## Funcionalidades
+## Features
 
-- Cadastro manual dos comprimentos de tubos disponíveis, em milímetros.
-- Entrada manual dos comprimentos de corte e respectivas quantidades.
-- Seleção da matéria-prima para cada corte a partir de um cadastro de códigos e pesos específicos por milímetro.
-- Alocação de cortes em tubos, mantendo uma única matéria-prima por tubo.
-- Cálculo das sobras em milímetros e estimativa do peso desperdiçado por matéria-prima.
-- Geração de relatório PDF com os tubos utilizados, cortes alocados e desperdícios.
+- Manual stock-length, cut-length, quantity and material entry in millimeters.
+- Sequential allocation grouped by material code, retaining a single material per tube.
+- Leftover-length and estimated waste-weight reporting by material; generated PDF.
 
-## Como funciona
+## Visual demonstration
 
-1. Informe os comprimentos dos tubos que podem ser utilizados.
-2. Informe cada comprimento de corte e sua quantidade.
-3. Selecione o código da matéria-prima correspondente. O cadastro de códigos e pesos está definido no dicionário `materia_prima_pesos` dentro do script.
-4. O programa agrupa os cortes por comprimento e código de matéria-prima, mesmo quando códigos distintos têm pesos específicos iguais, e realiza a alocação sequencial.
-5. Ao final, gera o relatório PDF no diretório de execução.
+The application produces local PDF reports. A reviewed synthetic report image is not yet included.
 
-**Importante:** a implementação atual utiliza uma heurística sequencial de alocação. Ela não comprova uma solução matematicamente ótima nem garante o menor desperdício global para qualquer conjunto de entradas. O resultado deve ser revisado antes de ser usado como plano definitivo de produção.
+## Technology stack
 
-## Arquivos
+Python, fpdf and a local material/weight dictionary.
 
-| Arquivo | Descrição |
-| --- | --- |
-| `Corte-de-Tubos.py` | Script principal de entrada, alocação e geração do PDF. |
-| `Tubos-para-Cortar.xlsx` | Planilha de referência para organizar os dados antes de digitá-los no programa. Não é importada automaticamente pelo script. |
+## Installation and usage
 
-## Requisitos
+Python 3.8+ as documented. Run:
 
-- Python 3.8 ou superior.
-- Biblioteca `fpdf`.
-
-Instale a dependência:
-
-~~~bash
+```bash
 python -m pip install -r requirements.txt
-~~~
-
-## Executar
-
-Abra o terminal na pasta do projeto e execute:
-
-~~~bash
 python Corte-de-Tubos.py
-~~~
+```
 
-O programa solicitará os comprimentos dos tubos, os cortes, as quantidades e as matérias-primas. Pressione Enter em um campo de comprimento para encerrar a respectiva entrada.
+Press Enter on an empty length input to finish each entry stage. `Tubos-para-Cortar.xlsx` is a reference worksheet, not an automatically imported dataset. The PDF is saved in the working directory as `Relatório_Corte_Tubos_DD-MM-YYYY.pdf`.
 
-## Saída
+## Data, security and limitations
 
-O PDF é salvo no diretório de trabalho com o padrão `Relatório_Corte_Tubos_DD-MM-YYYY.pdf`. O relatório apresenta a distribuição dos cortes, as sobras por matéria-prima em milímetros e o peso estimado do material desperdiçado em quilogramas.
+The current sequential heuristic is not proof of a globally optimal cutting plan. The material dictionary `materia_prima_pesos` defines weight per millimeter. The model reuses tube-length options without tracking stock quantities; unspecified materials have no estimated waste weight, and kerf/setup losses are not configurable. Review results before production use. Keep actual material data outside Git; older removed files are subject to history review.
 
+## Project documentation
 
+[Main script](Corte-de-Tubos.py) · [Reference worksheet](Tubos-para-Cortar.xlsx) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-
-## Parâmetros e limitações
-
-- Os códigos de matéria-prima e seus pesos por milímetro estão cadastrados diretamente em `materia_prima_pesos`; novos materiais exigem atualização desse dicionário.
-- Os comprimentos são tratados como valores inteiros em milímetros. Os comprimentos informados representam opções de tubo reutilizadas pelo algoritmo; não existe controle de estoque por quantidade de barras.
-- Se a matéria-prima não for informada, o relatório registra `Não especificado`; a sobra em comprimento é contabilizada, mas não há estimativa de peso para esse grupo (contribuição de zero para o total estimado).
-- A planilha XLSX é apenas material de apoio: a versão atual não importa os dados diretamente do Excel.
-- O algoritmo não apresenta um parâmetro configurável para largura de serra (kerf), preparação ou outras perdas de processo. Esses fatores devem ser considerados separadamente antes de liberar um plano de corte para produção.
-
-## Publicação segura — 13/12/2026
-
-Os arquivos de entrada incluídos nesta versão contêm somente exemplos sintéticos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Gráficos e relatórios podem ser gerados localmente com os exemplos. Dados reais devem ficar em pasta local ignorada pelo Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
+The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
