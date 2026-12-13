@@ -74,6 +74,7 @@ def capturar_cortes(comprimentos_tubos):
                 )
                 if not materia_prima_numero:  # Usuário pressionou ENTER
                     print(f"📦 Matéria-prima ignorada. Peso atribuído como 0 kg por mm para o corte de {corte} mm.")
+                    codigo = 'Não especificado'
                     peso = 0
                     break
                 try:
@@ -88,7 +89,7 @@ def capturar_cortes(comprimentos_tubos):
                 except ValueError:
                     print("❌ Entrada inválida. Tente novamente.")
             for _ in range(quantidade):
-                cortes.append((corte, peso))  # Agora adiciona o peso como parte do corte
+                cortes.append((corte, codigo))  # O código, e não o peso, identifica a matéria-prima.
         except ValueError:
             print("❌ Entrada inválida. Tente novamente.")
     return cortes
@@ -202,9 +203,6 @@ def gerar_relatorio_pdf(resultado, desperdicio_total, quantidade_cortes, quantid
         # Garantir que a matéria-prima esteja associada corretamente ao tubo
         materia_prima = tubo.get('materia_prima', 'Não especificado')
 
-        # Se a matéria-prima for numérica (peso), busque o código alfanumérico
-        if isinstance(materia_prima, float):
-            materia_prima = obter_codigo_materia_prima_por_peso(materia_prima, materia_prima_pesos)
 
         texto = (f"Tubo {i + 1} (Comprimento: {tubo['comprimento']} mm, "
                  f"Matéria-prima: {materia_prima}): "
@@ -219,7 +217,7 @@ def gerar_relatorio_pdf(resultado, desperdicio_total, quantidade_cortes, quantid
         # Acumular o desperdício de peso por matéria-prima
         if materia_prima not in peso_desperdicio_por_materia:
             peso_desperdicio_por_materia[materia_prima] = 0
-        peso_desperdicio_por_materia[materia_prima] += desperdicio * materia_prima_pesos.get(materia_prima, 1)  # Supondo que materia_prima_pesos tenha os valores de peso
+        peso_desperdicio_por_materia[materia_prima] += desperdicio * materia_prima_pesos.get(materia_prima, 0)  # Peso não informado: não estimar massa.
 
         # Verificar se houve alteração no grupo de cortes ou matéria-prima
         if grupo_atual != materia_prima_atual or materia_prima_atual != materia_prima:
@@ -264,9 +262,6 @@ def gerar_relatorio_pdf(resultado, desperdicio_total, quantidade_cortes, quantid
     # Supondo que 'quantidade_cortes' seja um dicionário no formato: 
     # { (comprimento, materia_prima): quantidade }
     for (comprimento, materia_prima), quantidade in quantidade_cortes.items():
-        # Se a matéria-prima for numérica (peso), busque o código alfanumérico
-        if isinstance(materia_prima, float):
-            materia_prima = obter_codigo_materia_prima_por_peso(materia_prima, materia_prima_pesos)
         pdf.cell(0, 10, txt=f"- Corte de {comprimento} mm (Matéria-prima: {materia_prima}): {quantidade} realizados", ln=True)
         total_cortes += quantidade  # Soma ao total
 
